@@ -160,11 +160,14 @@ patternProperties:
       - $ref: /schemas/power/supply/qcom,pm8916-lbc.yaml#
       - $ref: /schemas/power/supply/qcom,pm8941-charger.yaml#
       - $ref: /schemas/power/supply/qcom,pm8941-coincell.yaml#
+      - $ref: /schemas/power/supply/qcom,pmi8996-smbchg.yaml#
       - $ref: /schemas/power/supply/qcom,pmi8998-charger.yaml#
 
   "^fuel-gauge@[0-9a-f]+$":
     type: object
-    $ref: /schemas/power/supply/qcom,pmi8998-fg.yaml#
+    oneOf:
+      - $ref: /schemas/power/supply/qcom,pmi8996-fg.yaml#
+      - $ref: /schemas/power/supply/qcom,pmi8998-fg.yaml#
 
   "gpio@[0-9a-f]+$":
     type: object
